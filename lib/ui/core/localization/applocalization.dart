@@ -7,8 +7,10 @@ class AppLocalization {
   }
 
   static const _strings = <String, String>{
-    'login': 'Login',
-    'errorWhileLogin': 'Erro ao tentar fazer login',
+    'appName': 'Notas',
+    'login': 'Entrar',
+    'logout': 'Sair',
+    'errorWhileLogin': 'Ocorreu um erro',
     'tryAgain': 'Tentar novamente',
   };
 
@@ -18,7 +20,11 @@ class AppLocalization {
 
   String get tryAgain => _get('tryAgain');
 
+  String get appName => _get('appName');
+
   String get login => _get('login');
+
+  String get logout => _get('logout');
 
   String get errorWhileLogin => _get('errorWhileLogin');
 }

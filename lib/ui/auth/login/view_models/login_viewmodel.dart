@@ -6,20 +6,16 @@ import 'package:notas/utils/result.dart';
 class LoginViewModel {
   LoginViewModel({required AuthRepository authRepository})
     : _authRepository = authRepository {
-    login = Command1(_login);
+    login = Command0(_login);
   }
 
   final AuthRepository _authRepository;
   final _log = Logger('LoginViewModel');
 
-  late Command1<void, (String, String)> login;
+  late Command0<void> login;
 
-  Future<Result<void>> _login((String, String) credentials) async {
-    final (email, password) = credentials;
-    final result = await _authRepository.login(
-      email: email,
-      password: password,
-    );
+  Future<Result<void>> _login() async {
+    final result = await _authRepository.login();
 
     if (result is Error<void>) {
       _log.warning('Login failed! ${result.error}');

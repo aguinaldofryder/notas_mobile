@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_appauth/flutter_appauth.dart';
 import 'package:go_router/go_router.dart';
 import 'package:notas/routing/routes.dart';
 import 'package:notas/ui/auth/login/view_models/login_viewmodel.dart';
 import 'package:notas/ui/core/localization/applocalization.dart';
+import 'package:notas/ui/core/ui/action_button.dart';
 import 'package:notas/ui/themes/dimens.dart';
+import 'package:notas/utils/result.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key, required this.viewModel});
@@ -15,11 +18,6 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final TextEditingController _email = TextEditingController(
-    text: 'email@exemplo.com',
-  );
-  final TextEditingController _password = TextEditingController(text: 'senha');
-
   @override
   void initState() {
     super.initState();
@@ -36,15 +34,13 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   void dispose() {
     widget.viewModel.login.removeListener(_onResult);
-    _email.dispose();
-    _password.dispose();
-
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(title: Text(AppLocalization.of(context).appName)),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -54,19 +50,12 @@ class _LoginScreenState extends State<LoginScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                TextField(controller: _email),
-                const SizedBox(height: Dimens.paddingVertical),
-                TextField(controller: _password, obscureText: true),
-                const SizedBox(height: Dimens.paddingVertical),
                 ListenableBuilder(
                   listenable: widget.viewModel.login,
                   builder: (context, _) {
-                    return FilledButton(
+                    return ActionButton(
                       onPressed: () {
-                        widget.viewModel.login.execute((
-                          _email.value.text,
-                          _password.value.text,
-                        ));
+                        widget.viewModel.login.execute();
                       },
                       child: Text(AppLocalization.of(context).login),
                     );
@@ -81,26 +70,23 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _onResult() {
-    if (widget.viewModel.login.completed) {
+    final login = widget.viewModel.login;
+    if (login.completed) {
       widget.viewModel.login.clearResult();
       context.go(Routes.home);
     }
 
-    if (widget.viewModel.login.error) {
-      widget.viewModel.login.clearResult();
+    if (login.error) {
+      final exception = (login.result as Error<void>).error;
+      login.clearResult();
+
+      // usuário cancelou a autenticação
+      if (exception is FlutterAppAuthUserCancelledException) {
+        return;
+      }
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalization.of(context).errorWhileLogin),
-          action: SnackBarAction(
-            label: AppLocalization.of(context).tryAgain,
-            onPressed:
-                () => widget.viewModel.login.execute((
-                  _email.value.text,
-                  _password.value.text,
-                )),
-          ),
-        ),
+        SnackBar(content: Text(AppLocalization.of(context).errorWhileLogin)),
       );
     }
   }
