@@ -7,7 +7,7 @@ abstract class AuthRepository extends ChangeNotifier {
   Future<bool> get isAuthenticated;
 
   /// Realiza login
-  Future<Result<void>> login();
+  Future<Result<void>> login(String username, String password);
 
   /// Realiza logout
   Future<Result<void>> logout();

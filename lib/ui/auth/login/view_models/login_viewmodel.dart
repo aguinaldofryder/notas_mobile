@@ -1,11 +1,25 @@
+import 'package:flutter/material.dart';
 import 'package:logging/logging.dart';
 import 'package:notas/data/repositories/auth/auth_repository.dart';
 import 'package:notas/utils/command.dart';
+import 'package:notas/utils/nil.dart';
 import 'package:notas/utils/result.dart';
 
-class LoginViewModel {
+class LoginViewModel extends ChangeNotifier {
+  TextEditingController usernameController = TextEditingController();
+  TextEditingController passwordController = TextEditingController();
+
+  bool remember = false;
+
+  final FocusNode emailFocusNode = FocusNode();
+  final FocusNode passwordFocusNode = FocusNode();
+
+  changeRememberMe() {
+    remember = !remember;
+  }
+
   LoginViewModel({required AuthRepository authRepository})
-    : _authRepository = authRepository {
+      : _authRepository = authRepository {
     login = Command0(_login);
   }
 
@@ -15,12 +29,11 @@ class LoginViewModel {
   late Command0<void> login;
 
   Future<Result<void>> _login() async {
-    final result = await _authRepository.login();
+    String username = usernameController.text;
+    String password = passwordController.text;
 
-    if (result is Error<void>) {
-      _log.warning('Login failed! ${result.error}');
-    }
-
+    final result = await _authRepository.login(username, password);
+    
     return result;
   }
 }

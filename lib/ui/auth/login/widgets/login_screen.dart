@@ -4,8 +4,18 @@ import 'package:go_router/go_router.dart';
 import 'package:notas/routing/routes.dart';
 import 'package:notas/ui/auth/login/view_models/login_viewmodel.dart';
 import 'package:notas/ui/core/localization/applocalization.dart';
+import 'package:notas/ui/core/themes/color_resources.dart';
+import 'package:notas/ui/core/themes/dimensions.dart';
+import 'package:notas/ui/core/themes/style.dart';
 import 'package:notas/ui/core/ui/action_button.dart';
+import 'package:notas/ui/core/ui/buttons/rounded_button.dart';
+import 'package:notas/ui/core/ui/buttons/rounded_loading_button.dart';
+import 'package:notas/ui/core/ui/pop_widget.dart';
+import 'package:notas/ui/core/ui/text-form-field/custom_text_field.dart';
+import 'package:notas/ui/core/ui/text/default_text.dart';
 import 'package:notas/ui/themes/dimens.dart';
+import 'package:notas/utils/images.dart';
+import 'package:notas/utils/local_strings.dart';
 import 'package:notas/utils/result.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -18,6 +28,8 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  final formKey = GlobalKey<FormState>();
+
   @override
   void initState() {
     super.initState();
@@ -40,31 +52,157 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(AppLocalization.of(context).appName)),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          Padding(
-            padding: Dimens.of(context).edgeInsetsScreenSymmetric,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                ListenableBuilder(
-                  listenable: widget.viewModel.login,
-                  builder: (context, _) {
-                    return ActionButton(
-                      onPressed: () {
-                        widget.viewModel.login.execute();
-                      },
-                      child: Text(AppLocalization.of(context).login),
-                    );
-                  },
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      body: ListenableBuilder(
+        listenable: widget.viewModel.login,
+        builder: (context, _) => SingleChildScrollView(
+          child: Column(
+            children: [
+              Container(
+                decoration: BoxDecoration(
+                  color: ColorResources.appBarColor,
+                  image: DecorationImage(
+                      alignment: Alignment.topCenter,
+                      image: AssetImage(MyImages.login),
+                      fit: BoxFit.fitWidth),
                 ),
-              ],
-            ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(top: 140.0, bottom: 30.0),
+                      child: Center(
+                        child: Image.asset(MyImages.appLogo,
+                            color: ColorResources.colorWhite, height: 60),
+                      ),
+                    ),
+                    Container(
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).scaffoldBackgroundColor,
+                        borderRadius: const BorderRadius.only(
+                          topLeft: Radius.circular(20),
+                          topRight: Radius.circular(20),
+                        ),
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 15.0, vertical: Dimensions.space20),
+                      child: Form(
+                        key: formKey,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            CustomTextField(
+                              labelText: LocalStrings.email,
+                              controller: widget.viewModel.usernameController,
+                              onChanged: (value) {},
+                              focusNode: widget.viewModel.emailFocusNode,
+                              nextFocus: widget.viewModel.passwordFocusNode,
+                              textInputType: TextInputType.emailAddress,
+                              inputAction: TextInputAction.next,
+                              validator: (value) {
+                                if (value!.isEmpty) {
+                                  return LocalStrings.fieldErrorMsg;
+                                } else {
+                                  return null;
+                                }
+                              },
+                            ),
+                            const SizedBox(height: Dimensions.space20),
+                            CustomTextField(
+                              labelText: LocalStrings.password,
+                              controller: widget.viewModel.passwordController,
+                              focusNode: widget.viewModel.passwordFocusNode,
+                              onChanged: (value) {},
+                              isShowSuffixIcon: true,
+                              isPassword: true,
+                              textInputType: TextInputType.text,
+                              inputAction: TextInputAction.done,
+                              validator: (value) {
+                                if (value!.isEmpty) {
+                                  return LocalStrings.fieldErrorMsg;
+                                } else {
+                                  return null;
+                                }
+                              },
+                            ),
+                            const SizedBox(height: Dimensions.space20),
+                            /* Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Row(
+                                  children: [
+                                    SizedBox(
+                                      width: 25,
+                                      height: 25,
+                                      child: Checkbox(
+                                          shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                      Dimensions
+                                                          .defaultRadius)),
+                                          activeColor:
+                                              ColorResources.primaryColor,
+                                          checkColor: ColorResources.colorWhite,
+                                          value: widget.viewModel.remember,
+                                          side:
+                                              WidgetStateBorderSide.resolveWith(
+                                            (states) => BorderSide(
+                                                width: 1.0,
+                                                color: widget.viewModel.remember
+                                                    ? ColorResources
+                                                        .getTextFieldEnableBorder()
+                                                    : ColorResources
+                                                        .getTextFieldDisableBorder()),
+                                          ),
+                                          onChanged: (value) {
+                                            widget.viewModel.changeRememberMe();
+                                          }),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    DefaultText(
+                                      text: LocalStrings.rememberMe,
+                                      textColor: Theme.of(context)
+                                          .textTheme
+                                          .bodyMedium!
+                                          .color!
+                                          .withValues(alpha: 0.5),
+                                    ),
+                                  ],
+                                ),
+                                InkWell(
+                                  onTap: () {
+                                    //controller.clearTextField();
+                                    // TODO: Go to forgot password screen
+                                  },
+                                  child: DefaultText(
+                                    text: LocalStrings.forgotPassword,
+                                    textColor: ColorResources.secondaryColor,
+                                  ),
+                                ),
+                              ],
+                            ), 
+                            const SizedBox(height: Dimensions.space20),
+                            */
+                            widget.viewModel.login.running
+                                ? const RoundedLoadingButton()
+                                : RoundedButton(
+                                    text: LocalStrings.signIn,
+                                    press: () {
+                                      widget.viewModel.login.execute();
+                                      //context.go(Routes.home);
+                                    },
+                                  ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
