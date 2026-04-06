@@ -6,6 +6,7 @@ import 'package:notas/ui/auth/login/view_models/login_viewmodel.dart';
 import 'package:notas/ui/auth/login/widgets/login_screen.dart';
 import 'package:notas/ui/home/view_models/home_viewmodel.dart';
 import 'package:notas/ui/home/widgets/home_screen.dart';
+import 'package:notas/ui/invoices/view_models/invoice_viewmodel.dart';
 import 'package:provider/provider.dart';
 
 GoRouter router(AuthRepository authRepository) => GoRouter(
@@ -26,7 +27,11 @@ GoRouter router(AuthRepository authRepository) => GoRouter(
       path: Routes.home,
       builder: (context, state) {
         final viewModel = HomeViewModel();
-        return HomeScreen(viewModel: viewModel);
+        final invoiceViewModel = InvoiceViewModel(context.read());
+        return HomeScreen(
+          viewModel: viewModel,
+          invoiceViewModel: invoiceViewModel,
+        );
       },
     ),
   ],

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:notas/ui/core/themes/color_resources.dart';
-import 'package:notas/ui/core/themes/dimensions.dart';
+import 'package:notas/ui/core/ui/themes/colors.dart';
+import 'package:notas/ui/core/ui/themes/dimens.dart';
 
 showExitDialog(BuildContext context) {
   showDialog(

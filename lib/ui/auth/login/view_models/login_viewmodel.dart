@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:logging/logging.dart';
 import 'package:notas/data/repositories/auth/auth_repository.dart';
 import 'package:notas/utils/command.dart';
-import 'package:notas/utils/nil.dart';
 import 'package:notas/utils/result.dart';
 
 class LoginViewModel extends ChangeNotifier {

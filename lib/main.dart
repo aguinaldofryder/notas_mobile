@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:notas/config/dependencies.dart';
 import 'package:notas/routing/router.dart';
 import 'package:notas/ui/core/localization/applocalization.dart';
-import 'package:notas/ui/themes/theme.dart';
+import 'package:notas/ui/core/ui/themes/theme.dart';
 import 'package:provider/provider.dart';
 
 void main() {
@@ -20,6 +20,7 @@ class MainApp extends StatelessWidget {
         DefaultWidgetsLocalizations.delegate,
         ApplocalizationDelegate(),
       ],
+      debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: ThemeMode.system,

@@ -5,7 +5,6 @@ import 'package:notas/data/repositories/auth/keycloak_config.dart';
 import 'package:notas/data/services/shared_preferences_service.dart';
 import 'package:notas/utils/nil.dart';
 import 'package:notas/utils/result.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class KeycloakAuthRepository extends AuthRepository {
   //TODO: Alterar para inversão de controle

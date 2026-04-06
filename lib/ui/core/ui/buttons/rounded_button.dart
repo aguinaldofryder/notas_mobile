@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:notas/ui/core/themes/color_resources.dart';
-import 'package:notas/ui/core/themes/style.dart';
+import 'package:notas/ui/core/ui/themes/colors.dart';
+import 'package:notas/ui/core/ui/themes/style.dart';
 
 class RoundedButton extends StatelessWidget {
   final bool isColorChange;
@@ -35,68 +35,84 @@ class RoundedButton extends StatelessWidget {
     Size size = MediaQuery.of(context).size;
     return child != null
         ? InkWell(
+          onTap: press,
+          splashColor: ColorResources.getScreenBgColor(),
+          child: Container(
+            padding: EdgeInsets.symmetric(
+              horizontal: horizontalPadding,
+              vertical: verticalPadding,
+            ),
+            width: size.width * width,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(cornerRadius),
+              color:
+                  isColorChange
+                      ? color
+                      : ColorResources.getPrimaryButtonColor(),
+            ),
+            child: Center(
+              child: Text(
+                text,
+                style: regularDefault.copyWith(
+                  color:
+                      isColorChange
+                          ? textColor
+                          : ColorResources.getPrimaryButtonTextColor(),
+                ),
+              ),
+            ),
+          ),
+        )
+        : isOutlined
+        ? Material(
+          child: InkWell(
             onTap: press,
             splashColor: ColorResources.getScreenBgColor(),
             child: Container(
-                padding: EdgeInsets.symmetric(
-                    horizontal: horizontalPadding, vertical: verticalPadding),
-                width: size.width * width,
-                decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(cornerRadius),
-                    color: isColorChange
+              padding: EdgeInsets.symmetric(
+                horizontal: horizontalPadding,
+                vertical: verticalPadding,
+              ),
+              width: size.width * width,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(cornerRadius),
+                color:
+                    isColorChange
                         ? color
-                        : ColorResources.getPrimaryButtonColor()),
-                child: Center(
-                    child: Text(text,
-                        style: regularDefault.copyWith(
-                            color: isColorChange
-                                ? textColor
-                                : ColorResources
-                                    .getPrimaryButtonTextColor())))),
-          )
-        : isOutlined
-            ? Material(
-                child: InkWell(
-                  onTap: press,
-                  splashColor: ColorResources.getScreenBgColor(),
-                  child: Container(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: horizontalPadding,
-                          vertical: verticalPadding),
-                      width: size.width * width,
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(cornerRadius),
-                          color: isColorChange
-                              ? color
-                              : ColorResources.getPrimaryButtonColor()),
-                      child: Center(
-                          child: Text(text,
-                              style: regularDefault.copyWith(
-                                  color: isColorChange
-                                      ? textColor
-                                      : ColorResources
-                                          .getPrimaryButtonTextColor())))),
-                ),
-              )
-            : SizedBox(
-                width: size.width * width,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(1.0),
-                  child: ElevatedButton(
-                    onPressed: press,
-                    style: ElevatedButton.styleFrom(
-                        backgroundColor: color,
-                        shadowColor: ColorResources.transparentColor,
-                        padding: EdgeInsets.symmetric(
-                            horizontal: horizontalPadding,
-                            vertical: verticalPadding),
-                        textStyle: regularDefault.copyWith(color: textColor)),
-                    child: Text(
-                      text,
-                      style: TextStyle(color: textColor),
-                    ),
+                        : ColorResources.getPrimaryButtonColor(),
+              ),
+              child: Center(
+                child: Text(
+                  text,
+                  style: regularDefault.copyWith(
+                    color:
+                        isColorChange
+                            ? textColor
+                            : ColorResources.getPrimaryButtonTextColor(),
                   ),
                 ),
-              );
+              ),
+            ),
+          ),
+        )
+        : SizedBox(
+          width: size.width * width,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(1.0),
+            child: ElevatedButton(
+              onPressed: press,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: color,
+                shadowColor: ColorResources.transparentColor,
+                padding: EdgeInsets.symmetric(
+                  horizontal: horizontalPadding,
+                  vertical: verticalPadding,
+                ),
+                textStyle: regularDefault.copyWith(color: textColor),
+              ),
+              child: Text(text, style: TextStyle(color: textColor)),
+            ),
+          ),
+        );
   }
 }

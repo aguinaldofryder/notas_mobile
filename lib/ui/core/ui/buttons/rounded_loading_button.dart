@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:notas/ui/core/themes/color_resources.dart';
+import 'package:notas/ui/core/ui/themes/colors.dart';
 
 class RoundedLoadingButton extends StatelessWidget {
   final Color? textColor;
@@ -25,25 +25,29 @@ class RoundedLoadingButton extends StatelessWidget {
     return SizedBox(
       width: size.width * width,
       child: ClipRRect(
-          borderRadius: BorderRadius.circular(cornerRadius),
-          child: ElevatedButton(
-            onPressed: () {},
-            style: ElevatedButton.styleFrom(
-                backgroundColor: color,
-                shadowColor: ColorResources.transparentColor,
-                padding: EdgeInsets.symmetric(
-                    horizontal: horizontalPadding,
-                    vertical: verticalPadding - 3),
-                textStyle: TextStyle(
-                    color: textColor,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500)),
-            child: SizedBox(
-                width: 20,
-                height: 20,
-                child: CircularProgressIndicator(
-                    color: textColor, strokeWidth: 2)),
-          )),
+        borderRadius: BorderRadius.circular(cornerRadius),
+        child: ElevatedButton(
+          onPressed: () {},
+          style: ElevatedButton.styleFrom(
+            backgroundColor: color,
+            shadowColor: ColorResources.transparentColor,
+            padding: EdgeInsets.symmetric(
+              horizontal: horizontalPadding,
+              vertical: verticalPadding - 3,
+            ),
+            textStyle: TextStyle(
+              color: textColor,
+              fontSize: 14,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          child: SizedBox(
+            width: 20,
+            height: 20,
+            child: CircularProgressIndicator(color: textColor, strokeWidth: 2),
+          ),
+        ),
+      ),
     );
   }
 }

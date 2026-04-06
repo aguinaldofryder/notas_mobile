@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:notas/ui/core/themes/dimensions.dart';
-import 'package:notas/ui/core/themes/style.dart';
+import 'package:notas/ui/core/ui/themes/dimens.dart';
+import 'package:notas/ui/core/ui/themes/style.dart';
 
 class DefaultText extends StatelessWidget {
   final String text;
@@ -10,14 +10,15 @@ class DefaultText extends StatelessWidget {
   final Color? textColor;
   final double fontSize;
 
-  const DefaultText(
-      {super.key,
-      required this.text,
-      this.textAlign,
-      this.textStyle = regularDefault,
-      this.maxLines = 3,
-      this.textColor,
-      this.fontSize = Dimensions.fontDefault});
+  const DefaultText({
+    super.key,
+    required this.text,
+    this.textAlign,
+    this.textStyle = regularDefault,
+    this.maxLines = 3,
+    this.textColor,
+    this.fontSize = Dimensions.fontDefault,
+  });
 
   @override
   Widget build(BuildContext context) {
